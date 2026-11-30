@@ -16,7 +16,9 @@ export default function Order() {
         ) : (
           <div className="toast-slot">
             <span className="toast-slot__title">Toast online ordering</span>
-            <span className="toast-slot__note">The Toast ordering experience mounts here.</span>
+            <span className="toast-slot__note">
+              Online ordering will open at order.epfreshmarket.com once it's connected.
+            </span>
           </div>
         )}
       </div>
