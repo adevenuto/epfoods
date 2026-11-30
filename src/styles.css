@@ -110,7 +110,7 @@ img {
   margin: 0;
   font-weight: 900;
   font-size: clamp(48px, 7.5vw, 104px);
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.045em;
   color: var(--white);
   text-wrap: balance;
@@ -404,14 +404,15 @@ a.pill--forest:hover { background: var(--forest-hover); }
 
 /* ---------- Home: hero ---------- */
 
-/* Fills the screen, but grows instead of sliding under the nav when the content is taller (small phones). */
+/* Fills the screen with the content pinned near the top, so the gap below the 80px nav is the
+   same on every screen height. Grows instead of overflowing when the content is taller (small phones). */
 .hero {
   position: relative;
   min-height: max(100vh, 640px);
-  padding-top: 112px;
+  padding-top: calc(80px + clamp(32px, 6vw, 96px));
   overflow: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   background: var(--forest);
 }
 
@@ -423,16 +424,17 @@ a.pill--forest:hover { background: var(--forest-hover); }
   object-fit: cover;
 }
 
-/* Darkens the top (behind the nav) and the bottom, where the content sits. */
+/* Darkens behind the nav, keeps an even shade through the content block (which starts at a fixed
+   distance from the top), and deepens toward the bottom edge. */
 .hero__gradient {
   position: absolute;
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(var(--overlay), 0.55) 0%,
-    rgba(var(--overlay), 0) 26%,
-    rgba(var(--overlay), 0.3) 42%,
-    rgba(var(--overlay), 0.9) 100%
+    rgba(var(--overlay), 0.6) 0px,
+    rgba(var(--overlay), 0.35) 160px,
+    rgba(var(--overlay), 0.35) 60%,
+    rgba(var(--overlay), 0.75) 100%
   );
 }
 
@@ -442,7 +444,7 @@ a.pill--forest:hover { background: var(--forest-hover); }
   background: rgba(var(--overlay), 0.2);
 }
 
-/* On wide screens the headline sits bottom-left, so shade that side and keep the right bright. */
+/* On wide screens the headline sits on the left, so shade that side and keep the right bright. */
 @media (min-width: 1000px) {
   .hero__tint {
     background:
@@ -826,7 +828,7 @@ a.pill--forest:hover { background: var(--forest-hover); }
   margin: 0;
   font-weight: 900;
   font-size: clamp(48px, 7vw, 96px);
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.045em;
   color: var(--white);
 }
